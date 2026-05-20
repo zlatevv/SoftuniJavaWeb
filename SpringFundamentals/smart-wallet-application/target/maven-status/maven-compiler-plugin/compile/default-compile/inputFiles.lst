@@ -1,0 +1,13 @@
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\app\Application.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\subscription\SubscriptionPeriod.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\subscription\SubscriptionStatus.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\subscription\SubscriptionType.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\transaction\TransactionStatus.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\transaction\TransactionType.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\user\Country.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\user\UserRole.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\enums\wallet\WalletStatus.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\subscription\Subscription.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\transaction\Transaction.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\user\User.java
+C:\Users\cveta\Documents\SoftuniJavaWeb\SpringFundamentals\smart-wallet-application\src\main\java\model\wallet\Wallet.java

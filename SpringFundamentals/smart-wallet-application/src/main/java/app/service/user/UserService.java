@@ -1,0 +1,49 @@
+package app.service.user;
+
+import app.exception.user.UserAlreadyExistsException;
+import app.mapper.user.UserMapper;
+import app.model.dto.user.RegisterRequest;
+import app.model.dto.user.UserDto;
+import app.model.entity.subscription.Subscription;
+import app.model.entity.user.User;
+import app.model.entity.wallet.Wallet;
+import app.repository.user.UserRepository;
+import app.service.subscription.SubscriptionService;
+import app.service.wallet.WalletService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final SubscriptionService subscriptionService;
+    private final WalletService walletService;
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, SubscriptionService subscriptionService, WalletService walletService) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.subscriptionService = subscriptionService;
+        this.walletService = walletService;
+    }
+
+    public UserDto register(RegisterRequest registerRequest) {
+        userRepository.findByUsername(registerRequest.getUsername()).ifPresent(user -> {
+            throw new UserAlreadyExistsException("User already exists!");
+        });
+
+        registerRequest.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
+        User user = UserMapper.toUserEntity(registerRequest);
+
+        Subscription subscription = subscriptionService.createDefaultSubscription(user);
+        user.setSubscriptions(List.of(subscription));
+
+        Wallet wallet = walletService.createDefaultWallet(user);
+        user.setWallets(List.of(wallet));
+
+        userRepository.save(user);
+        return UserMapper.toUserDto(user);
+    }
+}
