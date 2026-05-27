@@ -1,7 +1,10 @@
 package app.service.user;
 
+import app.exception.user.PasswordsDoNotMatchException;
 import app.exception.user.UserAlreadyExistsException;
+import app.exception.user.UsernameNotFoundException;
 import app.mapper.user.UserMapper;
+import app.model.dto.user.LoginRequest;
 import app.model.dto.user.RegisterRequest;
 import app.model.dto.user.UserDto;
 import app.model.entity.subscription.Subscription;
@@ -10,10 +13,12 @@ import app.model.entity.wallet.Wallet;
 import app.repository.user.UserRepository;
 import app.service.subscription.SubscriptionService;
 import app.service.wallet.WalletService;
+import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -29,6 +34,7 @@ public class UserService {
         this.walletService = walletService;
     }
 
+    @Transactional
     public UserDto register(RegisterRequest registerRequest) {
         userRepository.findByUsername(registerRequest.getUsername()).ifPresent(user -> {
             throw new UserAlreadyExistsException("User already exists!");
@@ -44,6 +50,21 @@ public class UserService {
         user.setWallets(List.of(wallet));
 
         userRepository.save(user);
+        return UserMapper.toUserDto(user);
+    }
+
+    public UserDto login(LoginRequest loginRequest) {
+        Optional<User> optionalUser = userRepository.findByUsername(loginRequest.getUsername());
+        if (optionalUser.isEmpty()) {
+            throw new UsernameNotFoundException("User not found!");
+        }
+
+        User user = optionalUser.get();
+
+        if (!passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            throw new PasswordsDoNotMatchException("Wrong password!");
+        }
+
         return UserMapper.toUserDto(user);
     }
 }

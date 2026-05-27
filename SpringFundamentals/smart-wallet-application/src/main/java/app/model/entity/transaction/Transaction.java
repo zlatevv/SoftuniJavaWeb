@@ -30,7 +30,7 @@ public class Transaction {
     private String sender;
     private String receiver;
     private BigDecimal amount;
-    private BigDecimal amountLeft;
+    private BigDecimal balanceLeft;
     private Currency currency;
 
     @Enumerated(EnumType.STRING)
