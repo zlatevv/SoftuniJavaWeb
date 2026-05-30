@@ -6,8 +6,8 @@ import jakarta.validation.constraints.Size;
 import lombok.Builder;
 import lombok.Data;
 
-@Builder
 @Data
+@Builder
 public class RegisterRequest {
     @Size(min = 6, message = "Username must be at least 6 characters")
     private String username;

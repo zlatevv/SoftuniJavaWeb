@@ -2,6 +2,7 @@ package app.service.user;
 
 import app.exception.user.PasswordsDoNotMatchException;
 import app.exception.user.UserAlreadyExistsException;
+import app.exception.user.UserDoesNotExistException;
 import app.exception.user.UsernameNotFoundException;
 import app.mapper.user.UserMapper;
 import app.model.dto.user.LoginRequest;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -53,7 +55,7 @@ public class UserService {
         return UserMapper.toUserDto(user);
     }
 
-    public UserDto login(LoginRequest loginRequest) {
+    public User login(LoginRequest loginRequest) {
         Optional<User> optionalUser = userRepository.findByUsername(loginRequest.getUsername());
         if (optionalUser.isEmpty()) {
             throw new UsernameNotFoundException("User not found!");
@@ -65,6 +67,13 @@ public class UserService {
             throw new PasswordsDoNotMatchException("Wrong password!");
         }
 
-        return UserMapper.toUserDto(user);
+        return user;
+    }
+
+    public List<User> findAll() {
+        return userRepository.findAll();
+    }
+    public User findById(UUID id) {
+        return userRepository.findById(id).orElseThrow(() -> new UserDoesNotExistException("User doesn't exist!"));
     }
 }
